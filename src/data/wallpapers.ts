@@ -231,13 +231,13 @@ export const wallpapers: Wallpaper[] = [
     downloadUrl: '/wallpapers/distrito-central.webp'
   },
   {
-    id: 'baphomet-templarios', 
-    title: 'Baphomet Juicio a los Templarios',
+    id: 'tenochtitlan', 
+    title: 'Guardián Cromático de Tenochtitlan',
     category: 'Mobile',
     resolution: '1080x1920 (FHD+)',
     aspectRatio: '9:16',
-    image: '/wallpapers/baphomet-templarios.webp',
-    downloadUrl: '/wallpapers/baphomet-templarios.webp',
+    image: '/wallpapers/tenochtitlan.webp',
+    downloadUrl: '/wallpapers/tenochtitlan.webp',
   },
     {
     id: 'rey-serpiente',
