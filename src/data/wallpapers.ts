@@ -77,6 +77,15 @@ export const wallpapers: Wallpaper[] = [
     image: '/wallpapers/horus.webp',    
     downloadUrl: '/wallpapers/horus.webp'
   },
+     {
+    id: 'monja-cibernetica',
+    title: 'Monja cibernética en catedral gótica',
+    category: 'Desktop', 
+    resolution: '3840x2160 (4K)',
+    aspectRatio: '16:9',
+    image: '/wallpapers/monja-cibernetica.webp',    
+    downloadUrl: '/wallpapers/monja-cibernetica.webp'
+  },
  {
     id: 'veyx-anubis-desktop',
     title: 'VEYX - Custodio del Núcleo Ancestral',
@@ -367,6 +376,16 @@ export const wallpapers: Wallpaper[] = [
   downloadUrl: '/wallpapers/dragon-komodo.webp'
 },
   {
+  id: 'carne-&-acero',
+  title: 'Grifo - Ser mítico · ilustraciones, imágenes clip art',
+  description: 'Mitad piel, mitad ingeniería: un retrato cyborg en formato 9:16 donde la calidez humana.',
+    category: 'Mobile', 
+    resolution: '1080x1920 (FHD+)',
+    aspectRatio: '9:16',
+  image: '/wallpapers/carne-&-acero.webp',
+  downloadUrl: '/wallpapers/carne-&-acero.webp'
+},
+  {
   id: 'vortice-cosmico',
   title: 'vortice-cosmico',
   description: 'Vórtice cósmico de Veyxara Studio, ideal para escritorio 4K.',
@@ -424,5 +443,25 @@ export const wallpapers: Wallpaper[] = [
     aspectRatio: '9:16',
   image: '/wallpapers/indian-girl.webp',
   downloadUrl: '/wallpapers/indian-girl.webp'
+},
+  {
+  id: 'dark-fantasy',
+  title: 'Monja dark fantasy mezcla iconografía religiosa gótica con sensualidad',
+  description: 'Native American Girl, ideal para escritorio 4K.',
+    category: 'Mobile', 
+    resolution: '1080x1920 (FHD+)',
+    aspectRatio: '9:16',
+  image: '/wallpapers/dark-fantasy.webp',
+  downloadUrl: '/wallpapers/dark-fantasy.webp'
+},
+  {
+  id: 'oro-liquido',
+  title: 'Lágrimas de Oro Negro',
+  description: 'Retrato de una Deidad Dorada y Negra, ideal para escritorio 4K.',
+    category: 'Mobile', 
+    resolution: '1080x1920 (FHD+)',
+    aspectRatio: '9:16',
+  image: '/wallpapers/oro-liquido.webp',
+  downloadUrl: '/wallpapers/oro-liquido.webp'
 },
 ];
