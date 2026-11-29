@@ -96,6 +96,15 @@ export const wallpapers: Wallpaper[] = [
     downloadUrl: '/wallpapers/anubis-desktop-wallpaper.webp'
   },
    {
+    id: 'dragon-de-hielo',
+    title: 'Dragón de hielo azul eléctrico',
+    category: 'Desktop', 
+    resolution: '3840x2160 (4K)',
+    aspectRatio: '16:9',
+    image: '/wallpapers/dragon-de-hielo.webp',    
+    downloadUrl: '/wallpapers/dragon-de-hielo.webp'
+  },
+   {
     id: 'tigre-blanco',
     title: 'Mythic Realms – White Tiger Titan',
     category: 'Desktop', 
@@ -463,5 +472,15 @@ export const wallpapers: Wallpaper[] = [
     aspectRatio: '9:16',
   image: '/wallpapers/oro-liquido.webp',
   downloadUrl: '/wallpapers/oro-liquido.webp'
+},
+  {
+  id: 'mente-sintetica',
+  title: 'Cerebro híbrido donde la materia orgánica se entrelaza con circuitos luminosos',
+  description: 'Retrato de una Deidad Dorada y Negra, ideal para escritorio 4K.',
+    category: 'Mobile', 
+    resolution: '1080x1920 (FHD+)',
+    aspectRatio: '9:16',
+  image: '/wallpapers/mente-sintetica.webp',
+  downloadUrl: '/wallpapers/mente-sintetica.webp'
 },
 ];
