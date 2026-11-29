@@ -77,12 +77,12 @@ export const wallpapers: Wallpaper[] = [
     image: '/wallpapers/horus.webp',    
     downloadUrl: '/wallpapers/horus.webp'
   },
-     {
+  {
     id: 'monja-cibernetica',
     title: 'Monja cibernética en catedral gótica',
-    category: 'Desktop', 
-    resolution: '3840x2160 (4K)',
-    aspectRatio: '16:9',
+    category: 'Mobile', 
+    resolution: '1080x1920 (FHD+)',
+    aspectRatio: '9:16',
     image: '/wallpapers/monja-cibernetica.webp',    
     downloadUrl: '/wallpapers/monja-cibernetica.webp'
   },
