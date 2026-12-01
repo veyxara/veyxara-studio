@@ -74,12 +74,12 @@ export const wallpapers: Wallpaper[] = [
   downloadUrl: '',
 },
   {
-    id: 'logo perspectiva',
-    title: 'Logo perspectiva',
+    id: 'publicidad',
+    title: 'Logo publicidad perspectiva',
     category: 'Official Asset',
     resolution: '3840x2160 (4K)',
     aspectRatio: '16:9',
-    image: '/wallpapers/logo perspectiva.webp',
+    image: '/wallpapers/publicidad.webp',
     downloadUrl: '',
   },
 
