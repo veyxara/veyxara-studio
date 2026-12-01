@@ -95,6 +95,15 @@ export const wallpapers: Wallpaper[] = [
     image: '/wallpapers/monja-cibernetica.webp',    
     downloadUrl: '/wallpapers/monja-cibernetica.webp'
   },
+    {
+    id: 'fondo-futurista',
+    title: 'Guardiana Galáctica — Wallpaper Sci-Fi',
+    category: 'Mobile', 
+    resolution: '1080x1920 (FHD+)',
+    aspectRatio: '9:16',
+    image: '/wallpapers/fondo-futurista.webp',    
+    downloadUrl: '/wallpapers/fondo-futurista.webp'
+  },
  {
     id: 'veyx-anubis-desktop',
     title: 'VEYX - Custodio del Núcleo Ancestral',
