@@ -303,13 +303,22 @@ export const wallpapers: Wallpaper[] = [
     downloadUrl: '/wallpapers/jerjes-rey-dios.webp'
   },
    {
-    id: 'el-Joker',
-    title: 'Joker - El Caballero Oscuro',
+    id: 'heroe-veyx',
+    title: 'Veyx, Heroe que lucha por la seguridad de la tecnologia',
     category: 'Desktop', 
     resolution: '3840x2160 (4K)',
     aspectRatio: '16:9',
-    image: '/wallpapers/el-Joker.webp',    
-    downloadUrl: '/wallpapers/el-Joker.webp'
+    image: '/wallpapers/heroe-veyx.webp',    
+    downloadUrl: '/wallpapers/heroe-veyx.webp'
+  },
+    {
+    id: 'prometeo',
+    title: 'En la mitología griega, Prometeo robó fuego a los dioses y se lo dio a la humanidad',
+    category: 'Desktop', 
+    resolution: '3840x2160 (4K)',
+    aspectRatio: '16:9',
+    image: '/wallpapers/prometeo.webp',    
+    downloadUrl: '/wallpapers/prometeo.webp'
   },
     {
     id: 'creacion-adan',
