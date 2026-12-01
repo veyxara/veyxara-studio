@@ -13,6 +13,15 @@ export interface Wallpaper {
 export const wallpapers: Wallpaper[] = [
 
 {
+    id: 'ciborg-galactica',
+    title: 'Idio siux, dakotas, nakotas o lakotas',
+    category: 'Mobile',
+    resolution: '1080x1920 (FHD+)',
+    aspectRatio: '9:16',
+    image: '/wallpapers/ciborg-galactica.webp',    
+    downloadUrl: '/wallpapers/ciborg-galactica.webp'
+},
+{
     id: 'indio-sioux',
     title: 'Idio siux, dakotas, nakotas o lakotas',
     category: 'Desktop', 
@@ -158,16 +167,7 @@ export const wallpapers: Wallpaper[] = [
     image: '/wallpapers/tomando-un-descanso.webp',    
     downloadUrl: '/wallpapers/tomando-un-descanso.webp'
   },
-   {
-    id: 'veyxara-en-forma-de-anubis',
-    title: 'Anubis con el cetro uas o cetro sejem',
-    category: 'Desktop', 
-    resolution: '3840x2160 (4K)',
-    aspectRatio: '16:9',
-    image: '/wallpapers/veyxara-en-forma-de-anubis.webp',    
-    downloadUrl: '/wallpapers/veyxara-en-forma-de-anubis.webp'
-  },
-   {
+    {
     id: 'anubis-el-chacal', 
     title: 'Anubis - El Guardián del Inframundo',
     category: 'Desktop', 
@@ -492,4 +492,13 @@ export const wallpapers: Wallpaper[] = [
   image: '/wallpapers/mente-sintetica.webp',
   downloadUrl: '/wallpapers/mente-sintetica.webp'
 },
+  {
+    id: 'arte-fantástico',
+    title: 'El ángel gótico | Simbolismo de la oscuridad y la luz en el arte',
+    category: 'Desktop', 
+    resolution: '3840x2160 (4K)',
+    aspectRatio: '16:9',
+    image: '/wallpapers/arte-fantástico.webp',    
+    downloadUrl: '/wallpapers/arte-fantástico.webp'
+  },
 ];
