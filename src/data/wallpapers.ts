@@ -12,6 +12,15 @@ export interface Wallpaper {
 
 export const wallpapers: Wallpaper[] = [
 
+  {
+    id: 'mujer-egipcia',
+    title: 'Mujer hermosa Egipcia',
+    category: 'Mobile',
+    resolution: '1080x1920 (FHD+)',
+    aspectRatio: '9:16',
+    image: '/wallpapers/mujer-egipcia.gif',    
+    downloadUrl: '/wallpapers/mujer-egipcia.gif'
+},
 {
     id: 'ciborg-galactica',
     title: 'Idio siux, dakotas, nakotas o lakotas',
