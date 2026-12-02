@@ -510,4 +510,23 @@ export const wallpapers: Wallpaper[] = [
     image: '/wallpapers/arte-fantástico.webp',    
     downloadUrl: '/wallpapers/arte-fantástico.webp'
   },
+    {
+    id: 'base-espacial',
+    title: 'La Red de Espacio Profundo',
+    category: 'Desktop', 
+    resolution: '3840x2160 (4K)',
+    aspectRatio: '16:9',
+    image: '/wallpapers/base-espacial.webp',    
+    downloadUrl: '/wallpapers/base-espacial.webp'
+  },
+  {
+  id: 'tigre-gigante',
+  title: 'Tigre Blanco Siberiano Gigante',
+  description: 'Tigre Blanco Siberiano Gigante, ideal para escritorio 4K.',
+    category: 'Mobile', 
+    resolution: '1080x1920 (FHD+)',
+    aspectRatio: '9:16',
+  image: '/wallpapers/tigre-gigante.webp',
+  downloadUrl: '/wallpapers/tigre-gigante.webp'
+},
 ];
