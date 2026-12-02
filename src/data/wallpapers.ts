@@ -221,15 +221,6 @@ export const wallpapers: Wallpaper[] = [
     image: '/wallpapers/minotauro-enfrentamiento-epico.webp',    
     downloadUrl: '/wallpapers/minotauro-enfrentamiento-epico.webp'
   },
-   {
-    id: 'baphomet-bafomet',
-    title: 'Baphomet, Bafomet Cibernetico',
-    category: 'Desktop', 
-    resolution: '3840x2160 (4K)',
-    aspectRatio: '16:9',
-    image: '/wallpapers/baphomet-bafomet.webp',    
-    downloadUrl: '/wallpapers/baphomet-bafomet.webp'
-  },
     {
     id: 'leviatan-bestia-marina',
     title: 'leviatan la bestia El monstruo marino',
