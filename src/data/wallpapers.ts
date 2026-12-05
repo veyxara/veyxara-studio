@@ -294,13 +294,13 @@ export const wallpapers: Wallpaper[] = [
     downloadUrl: '/wallpapers/charles-chaplin.webp'
   },
   {
-    id: 'nacimiento-imperio',
-    title: 'El nacimiento de un imperio',
+    id: 'moto-veyx',
+    title: 'prototipos con apariencia galáctica que vienen a revolucionar el mundo de las motos',
     category: 'Desktop', 
     resolution: '3840x2160 (4K)',
     aspectRatio: '16:9',
-    image: '/wallpapers/nacimiento-imperio.webp',    
-    downloadUrl: '/wallpapers/nacimiento-imperio.webp'
+    image: '/wallpapers/moto-veyx.webp',    
+    downloadUrl: '/wallpapers/moto-veyx.webp'
   },
     {
     id: 'jerjes-rey-dios',
@@ -529,4 +529,40 @@ export const wallpapers: Wallpaper[] = [
   image: '/wallpapers/tigre-gigante.webp',
   downloadUrl: '/wallpapers/tigre-gigante.webp'
 },
+  {
+    id: 'auto-fantastico',
+    title: 'La aventura se pone a toda marcha, con el coche fantástico',
+    category: 'Desktop', 
+    resolution: '3840x2160 (4K)',
+    aspectRatio: '16:9',
+    image: '/wallpapers/auto-fantastico.webp',    
+    downloadUrl: '/wallpapers/auto-fantastico.webp'
+  },
+    {
+    id: 'a-toda-marcha',
+    title: 'La aventura se pone a toda marcha',
+    category: 'Desktop', 
+    resolution: '3840x2160 (4K)',
+    aspectRatio: '16:9',
+    image: '/wallpapers/a-toda-marcha.webp',    
+    downloadUrl: '/wallpapers/a-toda-marcha.webp'
+  },
+  {
+  id: 'blanco&negro',
+  title: 'Una imágen perfecta de contraste en blanco y negro',
+      category: 'Mobile', 
+    resolution: '1080x1920 (FHD+)',
+    aspectRatio: '9:16',
+  image: '/wallpapers/blanco&negro.webp',
+  downloadUrl: '/wallpapers/blanco&negro.webp'
+},
+  {
+    id: 'mitologia',
+    title: 'La mitología griega, la era de los dioses',
+    category: 'Desktop', 
+    resolution: '3840x2160 (4K)',
+    aspectRatio: '16:9',
+    image: '/wallpapers/mitologia.webp',    
+    downloadUrl: '/wallpapers/mitologia.webp'
+  },
 ];
