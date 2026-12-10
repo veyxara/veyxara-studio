@@ -10,7 +10,19 @@ type WallpaperEntry = (typeof wallpapers)[number] & {
   aspectRatio?: string;
 };
 
+const is360Wallpaper = (item: WallpaperEntry): boolean => {
+  const normalizedCategory = item.category?.trim().toLowerCase();
+  const normalizedRatio = item.aspectRatio?.trim();
+  return (
+    normalizedCategory === '360' ||
+    normalizedCategory === 'panoramica 360' ||
+    normalizedRatio === '2:1' ||
+    normalizedRatio === '360'
+  );
+};
+
 const isMobileWallpaper = (item: WallpaperEntry): boolean => {
+  if (is360Wallpaper(item)) return false;
   const normalizedCategory = item.category?.trim().toLowerCase();
   if (normalizedCategory === 'mobile' || normalizedCategory === 'celular') {
     return true;
@@ -26,8 +38,11 @@ const isMobileWallpaper = (item: WallpaperEntry): boolean => {
 };
 
 const allWallpapers = wallpapers as WallpaperEntry[];
+const panoramic360Wallpapers = allWallpapers.filter(is360Wallpaper);
 const mobileWallpapers = allWallpapers.filter(isMobileWallpaper);
-const pcWallpapers = allWallpapers.filter((item) => !isMobileWallpaper(item));
+const pcWallpapers = allWallpapers.filter(
+  (item) => !isMobileWallpaper(item) && !is360Wallpaper(item)
+);
 
 const ALL_PINS_URL = 'https://co.pinterest.com/arevaloalfredo69/pins/';
 
@@ -36,7 +51,7 @@ const siteUrl = 'https://studio.veyxara.com';
 const canonicalUrl = `${siteUrl}/`;
 const seoTitle = 'Veyxara Studio | Arte Digital, Wallpapers y Colecciones Visuales';
 const seoDescription =
-  'Vitrina creativa de arte generado con IA, fondos de pantalla en alta definición para PC y celular, y colecciones visuales de Veyxara Studio.';
+  'Vitrina creativa de arte generado con IA, fondos de pantalla en alta definición para PC y celular, experiencias 360° y colecciones visuales de Veyxara Studio.';
 const seoImage = `${siteUrl}/hero-studio.webp`;
 
 const totalPieces = wallpapersBrand.length + allWallpapers.length;
@@ -149,7 +164,7 @@ const studioSectionTheme = {
           <div class="relative z-10 flex min-h-[420px] flex-col justify-center px-6 py-12 sm:px-12 lg:min-h-[480px] lg:max-w-2xl lg:px-16">
             <span class="mb-5 inline-flex w-fit items-center gap-2 rounded-full border border-[#E8EEF5]/25 bg-[#071426]/70 px-4 py-1.5 text-[11px] font-semibold tracking-[0.14em] text-[#E8EEF5] uppercase">
               <span class="text-[#FF9900]" aria-hidden="true">✦</span>
-              Arte Digital · Wallpapers · Colecciones Visuales
+              Arte Digital · Wallpapers · Experiencias 360°
             </span>
 
             <h1
@@ -163,7 +178,7 @@ const studioSectionTheme = {
 
             <p class="mt-5 max-w-xl text-base leading-relaxed text-[#E8EEF5]/90 sm:text-lg">
               Vitrina creativa de arte generado con IA, fondos de pantalla en alta
-              definición para PC y celular, y colecciones visuales de Veyxara Studio.
+              definición para PC y celular, y panoramas interactivos 360° de Veyxara Studio.
             </p>
 
             <div class="mt-8 flex flex-wrap items-center gap-3">
@@ -180,6 +195,15 @@ const studioSectionTheme = {
               >
                 Wallpapers Celular
               </a>
+
+              {panoramic360Wallpapers.length > 0 && (
+                <a
+                  href="#panoramic-360"
+                  class="inline-flex items-center justify-center rounded-xl border border-[#00CFFF]/50 bg-[#071426]/80 px-5 py-3 text-sm font-semibold text-[#00CFFF] shadow-sm transition-colors hover:bg-[#071426]"
+                >
+                  🌐 Visor 360°
+                </a>
+              )}
             </div>
           </div>
         </div>
@@ -235,7 +259,57 @@ const studioSectionTheme = {
           </section>
         )}
 
-        <!-- 2. FONDOS PC LOCALES (CON DESCARGA DIRECTA) -->
+        <!-- 2. EXPERIENCIAS INMERSIVAS 360° -->
+        {panoramic360Wallpapers.length > 0 && (
+          <section
+            id="panoramic-360"
+            aria-labelledby="panoramic-360-heading"
+            class:list={[
+              'rounded-3xl border p-6 sm:p-8',
+              studioSectionTheme.sectionBg,
+              studioSectionTheme.sectionBorder,
+            ]}
+          >
+            <div
+              class:list={[
+                'border-b pb-4 mb-8 flex items-center justify-between gap-4',
+                studioSectionTheme.dividerBorder,
+              ]}
+            >
+              <div>
+                <h2
+                  id="panoramic-360-heading"
+                  class:list={['text-xl sm:text-2xl font-bold', studioSectionTheme.headingInk]}
+                  style="font-family: 'Orbitron', sans-serif;"
+                >
+                  Escenarios Interactivos{' '}
+                  <span class={studioSectionTheme.accentText}>360°</span>
+                </h2>
+                <p class:list={['text-xs sm:text-sm mt-1', studioSectionTheme.bodyInk]}>
+                  Haz clic en cualquier escena para abrir el visor esférico y explorar en todas direcciones.
+                </p>
+              </div>
+              <span
+                class:list={[
+                  'text-xs font-bold px-3 py-1 rounded-full border whitespace-nowrap shrink-0',
+                  studioSectionTheme.pillBg,
+                  studioSectionTheme.pillBorder,
+                  studioSectionTheme.pillText,
+                ]}
+              >
+                {panoramic360Wallpapers.length} {panoramic360Wallpapers.length === 1 ? 'escena' : 'escenas'}
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {panoramic360Wallpapers.map((wallpaper, idx) => (
+                <WallpaperCard wallpaper={wallpaper} index={3000 + idx} />
+              ))}
+            </div>
+          </section>
+        )}
+
+        <!-- 3. FONDOS PC LOCALES (CON DESCARGA DIRECTA) -->
         <section
           id="pc-wallpapers"
           aria-labelledby="pc-wallpapers-heading"
@@ -290,7 +364,7 @@ const studioSectionTheme = {
           )}
         </section>
 
-        <!-- 3. FONDOS PARA CELULAR (MÓVIL) -->
+        <!-- 4. FONDOS PARA CELULAR (MÓVIL) -->
         <section
           id="mobile-wallpapers"
           aria-labelledby="mobile-wallpapers-heading"
@@ -346,7 +420,7 @@ const studioSectionTheme = {
           )}
         </section>
 
-        <!-- 4. ARCHIVO COMPLETO DE IMÁGENES (TODOS LOS PINES) -->
+        <!-- 5. ARCHIVO COMPLETO DE IMÁGENES (TODOS LOS PINES) -->
         <section
           id="pinterest-gallery"
           aria-labelledby="pinterest-heading"

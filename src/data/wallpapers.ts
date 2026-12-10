@@ -12,6 +12,23 @@ export interface Wallpaper {
 
 export const wallpapers: Wallpaper[] = [
 
+{
+    id: 'santuario-minotauro',
+    title: 'Santuario del Minotauro - Templo de Cristal y Lava (Mitología + Sci-Fi)',
+    category: '360',
+    resolution: '4096 × 2048 (360°)',
+    aspectRatio: '2:1',
+    image: '/wallpapers/santuario-minotauro.webp',
+    downloadUrl: '/wallpapers/santuario-minotauro.webp',
+  },
+      id: 'ciudad-cyberpunk',
+    title: 'Mirador Neo-Tokyo: La Ciudad Flotante',
+    category: '360',
+    resolution: '4096 × 2048 (360°)',
+    aspectRatio: '2:1',
+    image: '/wallpapers/ciudad-cyberpunk.webp',
+    downloadUrl: '/wallpapers/ciudad-cyberpunk.webp',
+  },
   {
     id: 'mujer-egipcia',
     title: 'Mujer hermosa Egipcia',

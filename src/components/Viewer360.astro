@@ -1,0 +1,60 @@
+---
+interface Props {
+  imageSrc: string;
+  caption?: string;
+  height?: string;
+}
+
+const {
+  imageSrc,
+  caption = "Mirador Neo-Tokyo 360°",
+  height = "550px",
+} = Astro.props;
+---
+
+<div
+  class="relative w-full overflow-hidden rounded-xl border border-[#00CFFF]/30 bg-[#071426] shadow-lg"
+  style={`height: ${height};`}
+>
+  <div
+    class="psv-container h-full w-full"
+    data-panorama={imageSrc}
+    data-caption={caption}
+  ></div>
+</div>
+
+<script>
+  import { Viewer } from "@photo-sphere-viewer/core";
+  import "@photo-sphere-viewer/core/index.css";
+
+  function initViewers() {
+    const containers = document.querySelectorAll<HTMLElement>(".psv-container");
+
+    containers.forEach((container) => {
+      if (container.dataset.initialized === "true") return;
+
+      const panorama = container.dataset.panorama;
+      const caption = container.dataset.caption;
+
+      if (!panorama) return;
+
+      new Viewer({
+        container,
+        panorama,
+        caption,
+        // Control de zoom para evitar pérdida de calidad
+        defaultZoomLvl: 40,
+        minFov: 45, // Límite máximo de acercamiento (menor número = más zoom)
+        maxFov: 95, // Límite de alejamiento
+        navbar: ["zoom", "move", "caption", "fullscreen"],
+        touchmoveTwoFingers: false, // Permite arrastrar con un dedo en móvil
+      });
+
+      container.dataset.initialized = "true";
+    });
+  }
+
+  // Soporte tanto para carga normal como para ViewTransitions de Astro
+  initViewers();
+  document.addEventListener("astro:page-load", initViewers);
+</script>

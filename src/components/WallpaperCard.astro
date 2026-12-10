@@ -24,11 +24,18 @@ if (!wallpaper) {
 }
 
 const normalizedCategory = wallpaper.category?.trim().toLowerCase() ?? '';
+
 const isVertical =
   wallpaper.aspectRatio === '9:16' ||
   normalizedCategory === 'mobile' ||
   normalizedCategory === 'celular' ||
   wallpaper.aspectRatio === 'vertical';
+
+const is360 =
+  wallpaper.aspectRatio === '2:1' ||
+  wallpaper.aspectRatio === '360' ||
+  normalizedCategory === '360' ||
+  normalizedCategory === 'panoramica 360';
 
 const uniqueModalId = `modal-wallpaper-${index}-${wallpaper.id || 'item'}`;
 
@@ -67,7 +74,7 @@ const cardColors = {
   <div
     class:list={[
       'card-media-wrapper cursor-pointer preview-trigger',
-      { 'is-vertical': isVertical },
+      { 'is-vertical': isVertical, 'is-360': is360 },
     ]}
     data-modal-target={uniqueModalId}
   >
@@ -77,8 +84,23 @@ const cardColors = {
       loading="lazy"
       decoding="async"
       oncontextmenu={isBrand ? 'return false;' : undefined}
-      class="w-full h-full object-contain object-center transition-all duration-700 ease-out group-hover:scale-105"
+      class:list={[
+        'w-full h-full object-center transition-all duration-700 ease-out group-hover:scale-105',
+        is360 ? 'object-cover' : 'object-contain',
+      ]}
     />
+
+    {is360 && (
+      <span
+        class:list={[
+          'absolute top-3 left-3 border text-[10px] font-mono font-bold px-2 py-1 rounded-md shadow-xs z-10 whitespace-nowrap text-[#FFFDF9]',
+          cardColors.actionPrimaryBg,
+          cardColors.borderMedium,
+        ]}
+      >
+        360° INTERACTIVO
+      </span>
+    )}
 
     <span
       class:list={[
@@ -120,7 +142,7 @@ const cardColors = {
             d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
           />
         </svg>
-        Inspeccionar / Previsualizar
+        {is360 ? 'Explorar en 360°' : 'Inspeccionar / Previsualizar'}
       </span>
     </div>
   </div>
@@ -169,8 +191,8 @@ const cardColors = {
         ]}
         data-modal-target={uniqueModalId}
       >
-        <span aria-hidden="true">🔍</span>
-        <span>Ampliar Arte</span>
+        <span aria-hidden="true">{is360 ? '🌐' : '🔍'}</span>
+        <span>{is360 ? 'Abrir Visor 360°' : 'Ampliar Arte'}</span>
       </button>
 
       {isPinterest && (
@@ -214,8 +236,9 @@ const cardColors = {
           ]}
           data-image={downloadSource}
           data-title={wallpaper.title}
+          data-is-360={is360 ? 'true' : 'false'}
         >
-          <span>Descargar JPG</span>
+          <span>{is360 ? 'Descargar 360°' : 'Descargar JPG'}</span>
           <svg
             xmlns="http://www.w3.org/2000/svg"
             class="h-3.5 w-3.5 shrink-0"
@@ -300,22 +323,31 @@ const cardColors = {
 
       <div
         class:list={[
-          'relative overflow-auto flex-grow w-full flex items-center justify-center rounded-xl p-2 border',
+          'relative flex-grow w-full flex items-center justify-center rounded-xl border',
+          is360 ? 'p-0 overflow-hidden bg-[#1C1917]' : 'p-2 overflow-auto',
           cardColors.pageBg,
           cardColors.borderLight,
         ]}
       >
-        <img
-          src={wallpaper.image}
-          data-src={wallpaper.image}
-          alt={seoImageAlt}
-          loading="lazy"
-          decoding="async"
-          oncontextmenu={isBrand ? 'return false;' : undefined}
-          class={`modal-img max-h-full max-w-full w-auto h-auto object-contain rounded-lg shadow-md ${
-            isBrand ? 'select-none pointer-events-none' : ''
-          }`}
-        />
+        {is360 ? (
+          <div
+            class="psv-modal-viewer w-full h-full"
+            data-panorama={wallpaper.image}
+            data-caption={wallpaper.title}
+          ></div>
+        ) : (
+          <img
+            src={wallpaper.image}
+            data-src={wallpaper.image}
+            alt={seoImageAlt}
+            loading="lazy"
+            decoding="async"
+            oncontextmenu={isBrand ? 'return false;' : undefined}
+            class={`modal-img max-h-full max-w-full w-auto h-auto object-contain rounded-lg shadow-md ${
+              isBrand ? 'select-none pointer-events-none' : ''
+            }`}
+          />
+        )}
       </div>
 
       <div
@@ -329,7 +361,9 @@ const cardColors = {
             ? 'Repositorio externo: Encuentra este diseño en nuestro tablero oficial de Veyxara Studio en Pinterest.'
             : isBrand
               ? 'Activo de identidad de marca protegido (descarga deshabilitada).'
-              : `Optimizado para ${wallpaper.resolution}.`}
+              : is360
+                ? 'Arrastra con el ratón o el dedo para explorar en 360°.'
+                : `Optimizado para ${wallpaper.resolution}.`}
         </span>
 
         {isPinterest && (
@@ -372,8 +406,13 @@ const cardColors = {
             ]}
             data-image={downloadSource}
             data-title={wallpaper.title}
+            data-is-360={is360 ? 'true' : 'false'}
           >
-            <span>Descargar en Alta Resolución (JPG)</span>
+            <span>
+              {is360
+                ? 'Descargar Panorama 360° Original'
+                : 'Descargar en Alta Resolución (JPG)'}
+            </span>
             <svg
               xmlns="http://www.w3.org/2000/svg"
               class="h-4 w-4 shrink-0"
@@ -413,6 +452,9 @@ const cardColors = {
 </article>
 
 <script>
+  import { Viewer } from '@photo-sphere-viewer/core';
+  import '@photo-sphere-viewer/core/index.css';
+
   const DOWNLOAD_MIME_TYPE: 'image/jpeg' | 'image/png' = 'image/jpeg';
   const DOWNLOAD_EXTENSION = DOWNLOAD_MIME_TYPE === 'image/png' ? 'png' : 'jpg';
 
@@ -468,7 +510,23 @@ const cardColors = {
         if (modalImg && modalImg.dataset.src && !modalImg.getAttribute('src')) {
           modalImg.src = modalImg.dataset.src;
         }
+
         modal.showModal();
+
+        const psvContainer = modal.querySelector('.psv-modal-viewer') as HTMLElement | null;
+        if (psvContainer && !psvContainer.hasAttribute('data-psv-ready')) {
+          psvContainer.setAttribute('data-psv-ready', 'true');
+          new Viewer({
+            container: psvContainer,
+            panorama: psvContainer.dataset.panorama!,
+            caption: psvContainer.dataset.caption,
+            defaultZoomLvl: 40,
+            minFov: 45,
+            maxFov: 95,
+            navbar: ['zoom', 'move', 'fullscreen'],
+            touchmoveTwoFingers: false,
+          });
+        }
       });
     });
 
@@ -479,16 +537,26 @@ const cardColors = {
       btn.addEventListener('click', async () => {
         const imageSrc = btn.getAttribute('data-image');
         const wallpaperTitle = btn.getAttribute('data-title');
+        const is360Asset = btn.getAttribute('data-is-360') === 'true';
 
         if (!imageSrc) return;
 
-        notifyTelegramStudio(wallpaperTitle || 'Wallpaper', 'Descarga JPG');
+        notifyTelegramStudio(
+          wallpaperTitle || 'Wallpaper',
+          is360Asset ? 'Descarga 360°' : 'Descarga JPG'
+        );
 
         const safeName =
           wallpaperTitle
             ?.toLowerCase()
             .replace(/[^a-z0-9]+/g, '-')
             .replace(/^-|-$/g, '') || 'veyxara-wallpaper';
+
+        if (is360Asset) {
+          const realExt = inferExtension(imageSrc);
+          triggerDownload(imageSrc, `${safeName}-360.${realExt}`, false);
+          return;
+        }
 
         try {
           const response = await fetch(imageSrc);
@@ -563,6 +631,9 @@ const cardColors = {
   }
   .card-media-wrapper.is-vertical {
     aspect-ratio: 9 / 16;
+  }
+  .card-media-wrapper.is-360 {
+    aspect-ratio: 16 / 9;
   }
   .wallpaper-card:hover {
     border-color: rgba(180, 83, 9, 0.85);
