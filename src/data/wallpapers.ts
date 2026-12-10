@@ -114,6 +114,15 @@ export const wallpapers: Wallpaper[] = [
     downloadUrl: '/wallpapers/luna-es-hueca.webp'
   },
    {
+    id: 'coloso-ancestral',
+    title: 'Coloso ancestral en el desierto desolado',
+    category: 'Desktop', 
+    resolution: '3840x2160 (4K)',
+    aspectRatio: '16:9',
+    image: '/wallpapers/coloso-ancestral.webp',    
+    downloadUrl: '/wallpapers/coloso-ancestral.webp'
+  },
+   {
     id: 'centauro',
     title: 'Centauro de la Mitologia Griega',
     category: 'Desktop', 
