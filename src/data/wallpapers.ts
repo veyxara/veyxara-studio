@@ -167,6 +167,15 @@ export const wallpapers: Wallpaper[] = [
     image: '/wallpapers/tigre-blanco.webp',    
     downloadUrl: '/wallpapers/tigre-blanco.webp'
   },
+    {
+    id: 'bosque-antiguo',
+    title: 'Una mirada forjada en acero',
+    category: 'Mobile', 
+    resolution: '1080x1920 (FHD+)',
+    aspectRatio: '9:16',
+    image: '/wallpapers/bosque-antiguo.webp',    
+    downloadUrl: '/wallpapers/bosque-antiguo.webp'
+  },
    {
     id: 'viaje-a-las-estrellas',
     title: 'Piloto Viajando a las estrellas',
