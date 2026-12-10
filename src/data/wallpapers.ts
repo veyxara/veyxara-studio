@@ -12,6 +12,15 @@ export interface Wallpaper {
 
 export const wallpapers: Wallpaper[] = [
 
+  {
+    id: 'ciudadela-solarpunk',
+    title: 'Solarpunk es un género de arte y ficción de futuros ecológicamente sostenibles',
+    category: '360',
+    resolution: '4096 × 2048 (360°)',
+    aspectRatio: '2:1',
+    image: '/wallpapers/ciudadela-solarpunk.webp',
+    downloadUrl: '/wallpapers/ciudadela-solarpunk.webp',
+  },
 {
     id: 'santuario-minotauro',
     title: 'Santuario del Minotauro - Templo de Cristal y Lava (Mitología + Sci-Fi)',
