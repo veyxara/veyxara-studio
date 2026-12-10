@@ -32,9 +32,9 @@ export const wallpapers: Wallpaper[] = [
   },
   {
     id: 'mujer-egipcia',
-    title: 'Mujer hermosa Egipcia',
+    title: 'Escena Animada - Mujer hermosa Egipcia',
     category: 'Mobile',
-    resolution: '1080x1920 (FHD+)',
+    resolution: '1920 × 1080 (GIF)',
     aspectRatio: '9:16',
     image: '/wallpapers/mujer-egipcia.gif',    
     downloadUrl: '/wallpapers/mujer-egipcia.gif'
