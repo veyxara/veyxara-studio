@@ -39,6 +39,15 @@ export const wallpapers: Wallpaper[] = [
     image: '/wallpapers/ciudad-cyberpunk.webp',
     downloadUrl: '/wallpapers/ciudad-cyberpunk.webp',
   },
+    {
+    id: 'una-mirada',
+    title: 'El poder de una sola mirada',
+    category: 'Mobile',
+    resolution: '1920 × 1080 (GIF)',
+    aspectRatio: '9:16',
+    image: '/wallpapers/una-mirada.gif',    
+    downloadUrl: '/wallpapers/una-mirada.gif'
+},
   {
     id: 'mujer-egipcia',
     title: 'Escena Animada - Mujer hermosa Egipcia',
