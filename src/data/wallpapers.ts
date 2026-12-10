@@ -21,7 +21,8 @@ export const wallpapers: Wallpaper[] = [
     image: '/wallpapers/santuario-minotauro.webp',
     downloadUrl: '/wallpapers/santuario-minotauro.webp',
   },
-      id: 'ciudad-cyberpunk',
+  {  
+  id: 'ciudad-cyberpunk',
     title: 'Mirador Neo-Tokyo: La Ciudad Flotante',
     category: '360',
     resolution: '4096 × 2048 (360°)',
