@@ -37,6 +37,14 @@ const is360 =
   normalizedCategory === '360' ||
   normalizedCategory === 'panoramica 360';
 
+const downloadSource = wallpaper.downloadUrl || wallpaper.image;
+
+const isGif =
+  normalizedCategory === 'gif' ||
+  normalizedCategory === 'animado' ||
+  downloadSource.split('?')[0]?.toLowerCase().endsWith('.gif') ||
+  wallpaper.image?.split('?')[0]?.toLowerCase().endsWith('.gif');
+
 const uniqueModalId = `modal-wallpaper-${index}-${wallpaper.id || 'item'}`;
 
 const isBrand =
@@ -51,8 +59,19 @@ const isPinterest =
 
 const isLocalAsset = !isBrand && !isPinterest;
 const targetUrl = wallpaper.pinterestUrl || wallpaper.image;
-const downloadSource = wallpaper.downloadUrl || wallpaper.image;
 const seoImageAlt = `${wallpaper.title} — Wallpaper ${wallpaper.resolution} | Veyxara Studio`;
+
+const cardButtonLabel = isGif
+  ? 'Descargar GIF'
+  : is360
+    ? 'Descargar 360° (JPG)'
+    : 'Descargar JPG';
+
+const modalButtonLabel = isGif
+  ? 'Descargar Animación Original (GIF)'
+  : is360
+    ? 'Descargar Panorama 360° (JPG)'
+    : 'Descargar en Alta Resolución (JPG)';
 
 const cardColors = {
   cardSurface: 'bg-[#EED9B5]',
@@ -99,6 +118,18 @@ const cardColors = {
         ]}
       >
         360° INTERACTIVO
+      </span>
+    )}
+
+    {isGif && !is360 && (
+      <span
+        class:list={[
+          'absolute top-3 left-3 border text-[10px] font-mono font-bold px-2 py-1 rounded-md shadow-xs z-10 whitespace-nowrap text-[#FFFDF9]',
+          cardColors.actionPrimaryBg,
+          cardColors.borderMedium,
+        ]}
+      >
+        GIF ANIMADO
       </span>
     )}
 
@@ -237,8 +268,9 @@ const cardColors = {
           data-image={downloadSource}
           data-title={wallpaper.title}
           data-is-360={is360 ? 'true' : 'false'}
+          data-is-gif={isGif ? 'true' : 'false'}
         >
-          <span>{is360 ? 'Descargar 360°' : 'Descargar JPG'}</span>
+          <span>{cardButtonLabel}</span>
           <svg
             xmlns="http://www.w3.org/2000/svg"
             class="h-3.5 w-3.5 shrink-0"
@@ -407,12 +439,9 @@ const cardColors = {
             data-image={downloadSource}
             data-title={wallpaper.title}
             data-is-360={is360 ? 'true' : 'false'}
+            data-is-gif={isGif ? 'true' : 'false'}
           >
-            <span>
-              {is360
-                ? 'Descargar Panorama 360° Original'
-                : 'Descargar en Alta Resolución (JPG)'}
-            </span>
+            <span>{modalButtonLabel}</span>
             <svg
               xmlns="http://www.w3.org/2000/svg"
               class="h-4 w-4 shrink-0"
@@ -473,11 +502,12 @@ const cardColors = {
   };
 
   const inferExtension = (url: string, mimeType?: string): string => {
+    if (mimeType?.includes('gif')) return 'gif';
     if (mimeType?.includes('webp')) return 'webp';
     if (mimeType?.includes('png')) return 'png';
     if (mimeType?.includes('jpeg') || mimeType?.includes('jpg')) return 'jpg';
     const cleanUrl = url.split('?')[0]?.toLowerCase() ?? '';
-    const match = cleanUrl.match(/\.(webp|png|jpe?g)$/);
+    const match = cleanUrl.match(/\.(gif|webp|png|jpe?g)$/);
     if (!match) return 'webp';
     return match[1] === 'jpeg' ? 'jpg' : match[1];
   };
@@ -538,13 +568,17 @@ const cardColors = {
         const imageSrc = btn.getAttribute('data-image');
         const wallpaperTitle = btn.getAttribute('data-title');
         const is360Asset = btn.getAttribute('data-is-360') === 'true';
+        const isGifAsset = btn.getAttribute('data-is-gif') === 'true';
 
         if (!imageSrc) return;
 
-        notifyTelegramStudio(
-          wallpaperTitle || 'Wallpaper',
-          is360Asset ? 'Descarga 360°' : 'Descarga JPG'
-        );
+        const actionLabel = isGifAsset
+          ? 'Descarga GIF'
+          : is360Asset
+            ? 'Descarga 360° JPG'
+            : 'Descarga JPG';
+
+        notifyTelegramStudio(wallpaperTitle || 'Wallpaper', actionLabel);
 
         const safeName =
           wallpaperTitle
@@ -552,11 +586,13 @@ const cardColors = {
             .replace(/[^a-z0-9]+/g, '-')
             .replace(/^-|-$/g, '') || 'veyxara-wallpaper';
 
-        if (is360Asset) {
-          const realExt = inferExtension(imageSrc);
-          triggerDownload(imageSrc, `${safeName}-360.${realExt}`, false);
+        // Los GIF se descargan directamente sin pasar por <canvas> para no perder la animación
+        if (isGifAsset || imageSrc.split('?')[0]?.toLowerCase().endsWith('.gif')) {
+          triggerDownload(imageSrc, `${safeName}.gif`, false);
           return;
         }
+
+        const fileSuffix = is360Asset ? '-360' : '';
 
         try {
           const response = await fetch(imageSrc);
@@ -599,10 +635,10 @@ const cardColors = {
           if (!convertedBlob) throw new Error('Canvas toBlob failed');
 
           const convertedUrl = URL.createObjectURL(convertedBlob);
-          triggerDownload(convertedUrl, `${safeName}.${DOWNLOAD_EXTENSION}`, true);
+          triggerDownload(convertedUrl, `${safeName}${fileSuffix}.${DOWNLOAD_EXTENSION}`, true);
         } catch {
           const realExt = inferExtension(imageSrc);
-          triggerDownload(imageSrc, `${safeName}.${realExt}`, false);
+          triggerDownload(imageSrc, `${safeName}${fileSuffix}.${realExt}`, false);
         }
       });
     });
