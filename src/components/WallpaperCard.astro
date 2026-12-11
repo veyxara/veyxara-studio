@@ -1,3 +1,4 @@
+---
 // src/components/WallpaperCard.astro
 export interface Wallpaper {
   id: string;
@@ -388,7 +389,7 @@ const cardColors = {
               }`}
             />
 
-            <!-- Barra flotante de controles (igual de accesible que en 360°) -->
+            <!-- Barra flotante de controles -->
             <div
               class="zoom-toolbar absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1C1917]/85 backdrop-blur-md border border-[#FAF6EE]/20 text-[#FFFDF9] shadow-lg"
             >
@@ -625,7 +626,6 @@ const cardColors = {
       updateTransform(true);
     };
 
-    // Exponer función reset en el elemento para cuando se abra/cierre el modal
     (stage as any).__resetZoom = () => {
       scale = 1;
       panX = 0;
@@ -657,7 +657,6 @@ const cardColors = {
       }
     });
 
-    // Zoom con rueda del ratón
     stage.addEventListener(
       'wheel',
       (e: WheelEvent) => {
@@ -668,13 +667,11 @@ const cardColors = {
       { passive: false }
     );
 
-    // Doble clic para alternar 100% <-> 250%
     stage.addEventListener('dblclick', (e) => {
       if ((e.target as HTMLElement).closest('.zoom-toolbar')) return;
       setZoom(scale > 1 ? 1 : 2.5);
     });
 
-    // Arrastre (Mouse y Touch unificados con Pointer Events)
     stage.addEventListener('pointerdown', (e: PointerEvent) => {
       if ((e.target as HTMLElement).closest('.zoom-toolbar')) return;
       if (scale <= 1) return;

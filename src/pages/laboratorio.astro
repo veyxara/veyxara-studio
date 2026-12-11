@@ -1,0 +1,57 @@
+---
+// src/pages/laboratorio.astro
+import StudioLayout from '../layouts/StudioLayout.astro';
+import StudioLab from '../components/StudioLab.astro';
+
+const siteUrl = 'https://studio.veyxara.com';
+const canonicalUrl = `${siteUrl}/laboratorio`;
+const seoTitle = 'Laboratorio Visual & Visor 360° Online | Veyxara Studio';
+const seoDescription =
+  'Prueba tus propias imágenes en nuestro visor esférico 360° o transfórmalas con los estilos Cyberpunk Neón, Grabado Mitológico y Simetría Cósmica directamente en tu navegador.';
+---
+
+<StudioLayout title={seoTitle} description={seoDescription}>
+  <Fragment slot="head">
+    <link rel="canonical" href={canonicalUrl} />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Veyxara Studio" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={seoTitle} />
+    <meta property="og:description" content={seoDescription} />
+  </Fragment>
+
+  <main class="relative overflow-hidden bg-[#FAF6EE] min-h-screen">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-16 space-y-8">
+      <!-- Encabezado y navegación de retorno -->
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <a
+          href="/"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[#B45309]/40 bg-[#FFFDF9] hover:bg-[#EED9B5] text-xs font-bold text-[#1C1917] transition-colors"
+        >
+          <span>← Volver a las Galerías</span>
+        </a>
+
+        <span class="text-xs font-mono font-bold text-[#92400E] uppercase tracking-wider">
+          Veyxara Studio · Herramienta Interactiva Gratuita
+        </span>
+      </div>
+
+      <!-- Banner de cabecera -->
+      <section class="rounded-3xl border border-[#B45309]/25 bg-[#F3E8D2] p-6 sm:p-10">
+        <h1
+          class="text-2xl sm:text-4xl font-extrabold text-[#1C1917]"
+          style="font-family: 'Orbitron', sans-serif;"
+        >
+          Laboratorio Visual &amp; <span class="text-[#B45309]">Visor 360°</span>
+        </h1>
+        <p class="mt-3 max-w-3xl text-sm sm:text-base text-[#44403C] leading-relaxed">
+          Experimenta con tus propias fotografías o ilustraciones: pruébalas en nuestro visor esférico 360° o aplícales acabados visuales inspirados en las colecciones de <strong>Veyxara Studio</strong>.
+        </p>
+      </section>
+
+      <!-- Componente del Laboratorio -->
+      <StudioLab />
+    </div>
+  </main>
+</StudioLayout>

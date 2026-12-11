@@ -1,0 +1,645 @@
+---
+// src/components/StudioLab.astro
+---
+
+<div class="studio-lab space-y-6">
+  <!-- AVISO DE PRIVACIDAD Y PROCESAMIENTO LOCAL -->
+  <div
+    class="rounded-2xl border border-[#B45309]/35 bg-[#FFFDF9] px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs"
+  >
+    <div class="flex items-start sm:items-center gap-3">
+      <span class="text-xl shrink-0" aria-hidden="true">🛡️</span>
+      <div>
+        <p class="text-xs sm:text-sm font-bold text-[#1C1917]">
+          Procesamiento 100% Local en tu Navegador (Cero Almacenamiento)
+        </p>
+        <p class="text-xs text-[#44403C]">
+          Tu imagen nunca se sube ni se guarda en nuestros servidores. Todo ocurre en la memoria de tu dispositivo y se borra al cerrar la pestaña.
+        </p>
+      </div>
+    </div>
+    <span
+      class="text-[11px] font-mono font-bold px-3 py-1 rounded-full bg-[#EEDBBE] border border-[#B45309]/40 text-[#78350F] whitespace-nowrap self-start sm:self-center"
+    >
+      PRIVACIDAD TOTAL
+    </span>
+  </div>
+
+  <!-- ZONA DE CARGA (DRAG & DROP) -->
+  <div
+    id="lab-dropzone"
+    class="relative rounded-3xl border-2 border-dashed border-[#B45309]/45 bg-[#FFFDF9] hover:border-[#B45309] hover:bg-[#FAF6EE] transition-all p-8 sm:p-10 text-center cursor-pointer"
+  >
+    <input
+      id="lab-file-input"
+      type="file"
+      accept="image/jpeg,image/png,image/webp"
+      class="hidden"
+    />
+    <div class="max-w-lg mx-auto flex flex-col items-center gap-3">
+      <div
+        class="w-12 h-12 rounded-2xl bg-[#EED9B5] border border-[#B45309]/40 flex items-center justify-center text-2xl shadow-xs"
+      >
+        🖼️
+      </div>
+      <h2
+        class="text-lg sm:text-xl font-bold text-[#1C1917]"
+        style="font-family: 'Orbitron', sans-serif;"
+      >
+        Selecciona o arrastra una imagen aquí
+      </h2>
+      <p class="text-xs sm:text-sm text-[#44403C]">
+        Formatos soportados: <strong>JPG, PNG o WebP</strong>. Para un rendimiento óptimo en el navegador, imágenes mayores a 2560px se optimizan automáticamente en vista previa.
+      </p>
+      <button
+        type="button"
+        id="lab-select-btn"
+        class="mt-2 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#292524] hover:bg-[#1C1917] text-[#FFFDF9] text-xs sm:text-sm font-bold transition-colors cursor-pointer shadow-xs"
+      >
+        <span>Explorar archivos en mi equipo</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ÁREA DE TRABAJO (OCULTA HASTA CARGAR IMAGEN) -->
+  <div id="lab-workspace" class="hidden space-y-6">
+    <!-- BARRA DE INFORMACIÓN DE LA IMAGEN CARGADA -->
+    <div
+      class="rounded-2xl border border-[#B45309]/30 bg-[#EED9B5] px-5 py-3.5 flex flex-wrap items-center justify-between gap-4"
+    >
+      <div class="flex flex-wrap items-center gap-3 text-xs font-mono">
+        <span class="font-bold text-[#1C1917]" id="lab-file-name">archivo.jpg</span>
+        <span
+          class="px-2.5 py-0.5 rounded bg-[#FAF6EE] border border-[#B45309]/40 text-[#92400E] font-bold"
+          id="lab-file-dimensions"
+        >
+          0 × 0 px
+        </span>
+        <span
+          class="px-2.5 py-0.5 rounded bg-[#FAF6EE] border border-[#B45309]/40 text-[#44403C]"
+          id="lab-file-ratio"
+        >
+          Proporción: -
+        </span>
+      </div>
+
+      <button
+        type="button"
+        id="lab-change-btn"
+        class="text-xs font-mono font-bold text-[#92400E] hover:text-[#1C1917] underline cursor-pointer"
+      >
+        ↻ Cambiar imagen
+      </button>
+    </div>
+
+    <!-- SELECTOR DE MODOS -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" role="tablist">
+      <button
+        type="button"
+        data-mode="cyberpunk"
+        class="lab-mode-btn active text-left p-4 rounded-2xl border transition-all cursor-pointer"
+      >
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-base">⚡</span>
+          <span class="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-[#071426] text-[#00CFFF]">
+            Cualquier foto
+          </span>
+        </div>
+        <p class="text-sm font-bold">Cyberpunk Neón</p>
+        <p class="text-xs opacity-80 mt-0.5">Azul noche, cian eléctrico y acentos ámbar.</p>
+      </button>
+
+      <button
+        type="button"
+        data-mode="mythic"
+        class="lab-mode-btn text-left p-4 rounded-2xl border transition-all cursor-pointer"
+      >
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-base">🏛️</span>
+          <span class="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-[#B45309] text-[#FFFDF9]">
+            Cualquier foto
+          </span>
+        </div>
+        <p class="text-sm font-bold">Grabado Mitológico</p>
+        <p class="text-xs opacity-80 mt-0.5">Tonos bronce antiguo, oro cálido y alto contraste.</p>
+      </button>
+
+      <button
+        type="button"
+        data-mode="kaleidoscope"
+        class="lab-mode-btn text-left p-4 rounded-2xl border transition-all cursor-pointer"
+      >
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-base">💠</span>
+          <span class="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-[#292524] text-[#FFFDF9]">
+            Paisajes / Arte
+          </span>
+        </div>
+        <p class="text-sm font-bold">Simetría Cósmica</p>
+        <p class="text-xs opacity-80 mt-0.5">Reflejo caleidoscópico de 4 ejes para fondos.</p>
+      </button>
+
+      <button
+        type="button"
+        data-mode="360"
+        class="lab-mode-btn text-left p-4 rounded-2xl border transition-all cursor-pointer"
+      >
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-base">🌐</span>
+          <span class="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-[#92400E] text-[#FFFDF9]">
+            Requiere 2:1
+          </span>
+        </div>
+        <p class="text-sm font-bold">Visor Esférico 360°</p>
+        <p class="text-xs opacity-80 mt-0.5">Exploración inmersiva para panoramas 2:1.</p>
+      </button>
+    </div>
+
+    <!-- FICHA DE ESPECIFICACIÓN TÉCNICA SEGÚN MODO ACTIVO -->
+    <div
+      id="lab-spec-banner"
+      class="rounded-2xl border border-[#B45309]/35 bg-[#FFFDF9] px-5 py-3.5 text-xs sm:text-sm text-[#44403C] flex items-start gap-3"
+    >
+      <span class="text-base shrink-0" id="lab-spec-icon">ℹ️</span>
+      <div class="space-y-1">
+        <p class="font-bold text-[#1C1917]" id="lab-spec-title">Especificación del modo</p>
+        <p id="lab-spec-desc"></p>
+        <p id="lab-spec-warning" class="hidden font-semibold text-[#B45309] pt-1"></p>
+      </div>
+    </div>
+
+    <!-- LIENZO DE VISUALIZACIÓN -->
+    <div class="rounded-3xl border border-[#B45309]/45 bg-[#1C1917] overflow-hidden shadow-xl">
+      <!-- MODO FILTROS (COMPARADOR ANTES / DESPUÉS) -->
+      <div
+        id="lab-filter-stage"
+        class="relative w-full flex flex-col items-center justify-center p-4 sm:p-6 min-h-[420px]"
+      >
+        <div
+          id="lab-compare-container"
+          class="relative max-w-full max-h-[72vh] overflow-hidden rounded-xl border border-[#FAF6EE]/15 select-none shadow-2xl"
+        >
+          <!-- Imagen Transformada (Base) -->
+          <canvas id="lab-output-canvas" class="block max-w-full max-h-[72vh] w-auto h-auto"></canvas>
+
+          <!-- Imagen Original (Superpuesta recortada por el slider) -->
+          <div
+            id="lab-original-overlay"
+            class="absolute inset-y-0 left-0 overflow-hidden pointer-events-none"
+            style="width: 50%;"
+          >
+            <canvas id="lab-original-canvas" class="block max-w-none h-full"></canvas>
+          </div>
+
+          <!-- Línea divisoria del comparador -->
+          <div
+            id="lab-divider-line"
+            class="absolute inset-y-0 w-0.5 bg-[#FF9900] shadow-[0_0_10px_#FF9900] pointer-events-none"
+            style="left: 50%;"
+          >
+            <div
+              class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#071426] border-2 border-[#FF9900] text-[#FFFDF9] flex items-center justify-center text-xs font-bold shadow-lg"
+            >
+              ↔
+            </div>
+          </div>
+
+          <!-- Etiquetas flotantes -->
+          <span
+            class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-[#071426]/80 text-[#E8EEF5] text-[10px] font-mono font-bold pointer-events-none"
+          >
+            ORIGINAL
+          </span>
+          <span
+            class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-[#071426]/80 text-[#00CFFF] text-[10px] font-mono font-bold pointer-events-none"
+          >
+            ESTILO VEYXARA
+          </span>
+        </div>
+
+        <!-- Control deslizante accesible -->
+        <div class="w-full max-w-md mt-4 flex items-center gap-3 text-xs font-mono text-[#E8EEF5]">
+          <span>Original</span>
+          <input
+            id="lab-compare-slider"
+            type="range"
+            min="0"
+            max="100"
+            value="50"
+            aria-label="Comparar antes y después"
+            class="flex-1 accent-[#FF9900] cursor-ew-resize"
+          />
+          <span class="text-[#00CFFF]">Resultado</span>
+        </div>
+      </div>
+
+      <!-- MODO VISOR 360° -->
+      <div id="lab-360-stage" class="hidden w-full h-[68vh] min-h-[420px]">
+        <div id="lab-psv-container" class="w-full h-full"></div>
+      </div>
+
+      <!-- BARRA INFERIOR DE ACCIONES -->
+      <div
+        class="bg-[#292524] border-t border-[#FAF6EE]/10 px-5 py-4 flex flex-wrap items-center justify-between gap-4"
+      >
+        <label class="inline-flex items-center gap-2 text-xs text-[#E8EEF5] cursor-pointer">
+          <input
+            id="lab-watermark-check"
+            type="checkbox"
+            checked
+            class="rounded accent-[#FF9900]"
+          />
+          <span>
+            Incluir firma discreta <code class="text-[#FF9900]">studio.veyxara.com</code> al descargar
+          </span>
+        </label>
+
+        <button
+          type="button"
+          id="lab-download-btn"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FF9900] hover:bg-[#FFB03A] text-[#071426] text-xs sm:text-sm font-bold transition-colors cursor-pointer shadow-md"
+        >
+          <span>⬇ Descargar Resultado (JPG)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { Viewer } from '@photo-sphere-viewer/core';
+  import '@photo-sphere-viewer/core/index.css';
+
+  type LabMode = 'cyberpunk' | 'mythic' | 'kaleidoscope' | '360';
+
+  const MODE_SPECS: Record<
+    LabMode,
+    { title: string; desc: string; icon: string }
+  > = {
+    cyberpunk: {
+      icon: '⚡',
+      title: 'Especificación: Estilo Cyberpunk Neón (Sin restricción de formato)',
+      desc: 'Compatible con cualquier fotografía vertical (9:16), horizontal (16:9) o cuadrada (1:1). Remapea las sombras hacia azul profundo (#071426) e ilumina medios tonos y brillos con cian eléctrico y ámbar.',
+    },
+    mythic: {
+      icon: '🏛️',
+      title: 'Especificación: Grabado Mitológico Dorado (Sin restricción de formato)',
+      desc: 'Compatible con cualquier resolución o encuadre. Ideal para retratos, arquitectura, estatuas o paisajes con buen contraste.',
+    },
+    kaleidoscope: {
+      icon: '💠',
+      title: 'Especificación: Simetría Cósmica (Recomendado 1:1 o 16:9)',
+      desc: 'Admite cualquier imagen, pero ofrece mejores resultados con paisajes, luces nocturnas, texturas o arte abstracto. No recomendado para primeros planos de rostros.',
+    },
+    '360': {
+      icon: '🌐',
+      title: 'Especificación Técnica Obligatoria: Panorama Equirectangular 2:1',
+      desc: 'Para una proyección esférica sin deformaciones, la imagen debe tener proporción exacta 2:1 (ej. 4096×2048 px o 6000×3000 px) generada por cámaras 360° o IA panorámica. Las fotos normales se estirarán en los polos.',
+    },
+  };
+
+  const setupStudioLab = () => {
+    const dropzone = document.getElementById('lab-dropzone');
+    const fileInput = document.getElementById('lab-file-input') as HTMLInputElement | null;
+    const selectBtn = document.getElementById('lab-select-btn');
+    const changeBtn = document.getElementById('lab-change-btn');
+    const workspace = document.getElementById('lab-workspace');
+
+    const fileNameEl = document.getElementById('lab-file-name');
+    const fileDimEl = document.getElementById('lab-file-dimensions');
+    const fileRatioEl = document.getElementById('lab-file-ratio');
+
+    const specIcon = document.getElementById('lab-spec-icon');
+    const specTitle = document.getElementById('lab-spec-title');
+    const specDesc = document.getElementById('lab-spec-desc');
+    const specWarning = document.getElementById('lab-spec-warning');
+
+    const filterStage = document.getElementById('lab-filter-stage');
+    const stage360 = document.getElementById('lab-360-stage');
+    const psvContainer = document.getElementById('lab-psv-container');
+
+    const originalCanvas = document.getElementById('lab-original-canvas') as HTMLCanvasElement | null;
+    const outputCanvas = document.getElementById('lab-output-canvas') as HTMLCanvasElement | null;
+    const originalOverlay = document.getElementById('lab-original-overlay');
+    const dividerLine = document.getElementById('lab-divider-line');
+    const compareSlider = document.getElementById('lab-compare-slider') as HTMLInputElement | null;
+    const watermarkCheck = document.getElementById('lab-watermark-check') as HTMLInputElement | null;
+    const downloadBtn = document.getElementById('lab-download-btn');
+
+    if (!dropzone || !fileInput || !workspace || !originalCanvas || !outputCanvas) return;
+    if (dropzone.hasAttribute('data-lab-ready')) return;
+    dropzone.setAttribute('data-lab-ready', 'true');
+
+    let currentImage: HTMLImageElement | null = null;
+    let currentImageUrl = '';
+    let currentFileName = 'veyxara-lab';
+    let currentMode: LabMode = 'cyberpunk';
+    let psvInstance: Viewer | null = null;
+
+    const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b));
+
+    const updateSpecBanner = () => {
+      const spec = MODE_SPECS[currentMode];
+      if (specIcon) specIcon.textContent = spec.icon;
+      if (specTitle) specTitle.textContent = spec.title;
+      if (specDesc) specDesc.textContent = spec.desc;
+
+      if (!specWarning || !currentImage) return;
+
+      const ratio = currentImage.naturalWidth / currentImage.naturalHeight;
+
+      if (currentMode === '360' && (ratio < 1.92 || ratio > 2.08)) {
+        specWarning.textContent = `⚠️ Aviso: Tu imagen tiene proporción ${ratio.toFixed(2)}:1 (${currentImage.naturalWidth}×${currentImage.naturalHeight} px). Al no ser 2:1 exacto, notarás estiramiento en los bordes superior e inferior.`;
+        specWarning.classList.remove('hidden');
+      } else if (currentMode === 'kaleidoscope' && ratio < 0.75) {
+        specWarning.textContent = `💡 Sugerencia: Estás usando una imagen muy vertical. Prueba también con una imagen horizontal o cuadrada para lograr mandalas más equilibrados.`;
+        specWarning.classList.remove('hidden');
+      } else {
+        specWarning.classList.add('hidden');
+      }
+    };
+
+    const syncOverlayDimensions = () => {
+      if (!originalCanvas || !outputCanvas) return;
+      const rect = outputCanvas.getBoundingClientRect();
+      if (rect.width > 0) {
+        originalCanvas.style.width = `${rect.width}px`;
+        originalCanvas.style.height = `${rect.height}px`;
+      }
+    };
+
+    const applyCanvasEffect = () => {
+      if (!currentImage || currentMode === '360') return;
+
+      const MAX_DIM = 2048;
+      let width = currentImage.naturalWidth;
+      let height = currentImage.naturalHeight;
+
+      if (width > MAX_DIM || height > MAX_DIM) {
+        if (width >= height) {
+          height = Math.round((height * MAX_DIM) / width);
+          width = MAX_DIM;
+        } else {
+          width = Math.round((width * MAX_DIM) / height);
+          height = MAX_DIM;
+        }
+      }
+
+      originalCanvas.width = width;
+      originalCanvas.height = height;
+      outputCanvas.width = width;
+      outputCanvas.height = height;
+
+      const origCtx = originalCanvas.getContext('2d');
+      const outCtx = outputCanvas.getContext('2d');
+      if (!origCtx || !outCtx) return;
+
+      origCtx.drawImage(currentImage, 0, 0, width, height);
+
+      if (currentMode === 'kaleidoscope') {
+        const halfW = Math.floor(width / 2);
+        const halfH = Math.floor(height / 2);
+
+        // Cuadrante superior izquierdo original
+        outCtx.drawImage(originalCanvas, 0, 0, halfW, halfH, 0, 0, halfW, halfH);
+
+        // Superior derecho (espejo horizontal)
+        outCtx.save();
+        outCtx.translate(width, 0);
+        outCtx.scale(-1, 1);
+        outCtx.drawImage(originalCanvas, 0, 0, halfW, halfH, 0, 0, width - halfW, halfH);
+        outCtx.restore();
+
+        // Inferior izquierdo (espejo vertical)
+        outCtx.save();
+        outCtx.translate(0, height);
+        outCtx.scale(1, -1);
+        outCtx.drawImage(originalCanvas, 0, 0, halfW, halfH, 0, 0, halfW, height - halfH);
+        outCtx.restore();
+
+        // Inferior derecho (espejo doble)
+        outCtx.save();
+        outCtx.translate(width, height);
+        outCtx.scale(-1, -1);
+        outCtx.drawImage(originalCanvas, 0, 0, halfW, halfH, 0, 0, width - halfW, height - halfH);
+        outCtx.restore();
+      } else {
+        outCtx.drawImage(originalCanvas, 0, 0, width, height);
+        const imgData = outCtx.getImageData(0, 0, width, height);
+        const data = imgData.data;
+
+        for (let i = 0; i < data.length; i += 4) {
+          const r = data[i];
+          const g = data[i + 1];
+          const b = data[i + 2];
+          const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+
+          if (currentMode === 'cyberpunk') {
+            // Sombras azul noche (#071426), medios cian (#00CFFF), altas luces ámbar (#FF9900)
+            if (lum < 0.45) {
+              const t = lum / 0.45;
+              data[i] = Math.round(7 + t * 10);
+              data[i + 1] = Math.round(20 + t * 140);
+              data[i + 2] = Math.round(38 + t * 195);
+            } else if (lum < 0.78) {
+              const t = (lum - 0.45) / 0.33;
+              data[i] = Math.round(17 + t * 120);
+              data[i + 1] = Math.round(160 + t * 55);
+              data[i + 2] = Math.round(233 + t * 22);
+            } else {
+              const t = (lum - 0.78) / 0.22;
+              data[i] = Math.round(137 + t * 118);
+              data[i + 1] = Math.round(215 - t * 55);
+              data[i + 2] = Math.round(255 - t * 215);
+            }
+          } else if (currentMode === 'mythic') {
+            // Duotono bronce oscuro (#1C140D) -> ámbar oro (#D97706) -> marfil (#FFF8EB)
+            const contrastLum = Math.min(1, Math.max(0, (lum - 0.5) * 1.25 + 0.5));
+            data[i] = Math.min(255, Math.round(28 + contrastLum * 227));
+            data[i + 1] = Math.min(255, Math.round(20 + Math.pow(contrastLum, 1.15) * 195));
+            data[i + 2] = Math.min(255, Math.round(13 + Math.pow(contrastLum, 1.8) * 155));
+          }
+        }
+
+        outCtx.putImageData(imgData, 0, 0);
+      }
+
+      syncOverlayDimensions();
+    };
+
+    const renderActiveMode = () => {
+      updateSpecBanner();
+
+      if (currentMode === '360') {
+        filterStage?.classList.add('hidden');
+        stage360?.classList.remove('hidden');
+        if (downloadBtn) downloadBtn.classList.add('hidden');
+
+        if (psvContainer && currentImageUrl) {
+          if (psvInstance) {
+            psvInstance.setPanorama(currentImageUrl);
+          } else {
+            psvInstance = new Viewer({
+              container: psvContainer,
+              panorama: currentImageUrl,
+              defaultZoomLvl: 40,
+              minFov: 40,
+              maxFov: 100,
+              navbar: ['zoom', 'move', 'fullscreen'],
+              touchmoveTwoFingers: false,
+            });
+          }
+        }
+      } else {
+        stage360?.classList.add('hidden');
+        filterStage?.classList.remove('hidden');
+        if (downloadBtn) downloadBtn.classList.remove('hidden');
+        applyCanvasEffect();
+      }
+    };
+
+    const handleFile = (file: File) => {
+      if (!file.type.startsWith('image/')) return;
+
+      if (currentImageUrl) {
+        URL.revokeObjectURL(currentImageUrl);
+      }
+
+      currentImageUrl = URL.createObjectURL(file);
+      currentFileName = file.name.replace(/\.[^.]+$/, '') || 'veyxara-studio';
+
+      const img = new Image();
+      img.onload = () => {
+        currentImage = img;
+        const divisor = gcd(img.naturalWidth, img.naturalHeight);
+        const ratioW = Math.round(img.naturalWidth / divisor);
+        const ratioH = Math.round(img.naturalHeight / divisor);
+
+        if (fileNameEl) fileNameEl.textContent = file.name;
+        if (fileDimEl) fileDimEl.textContent = `${img.naturalWidth} × ${img.naturalHeight} px`;
+        if (fileRatioEl) {
+          fileRatioEl.textContent = `Proporción: ${ratioW}:${ratioH} (${(img.naturalWidth / img.naturalHeight).toFixed(2)})`;
+        }
+
+        dropzone.classList.add('hidden');
+        workspace.classList.remove('hidden');
+        renderActiveMode();
+      };
+      img.src = currentImageUrl;
+    };
+
+    selectBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      fileInput.click();
+    });
+
+    dropzone.addEventListener('click', () => fileInput.click());
+
+    changeBtn?.addEventListener('click', () => fileInput.click());
+
+    fileInput.addEventListener('change', () => {
+      const file = fileInput.files?.[0];
+      if (file) handleFile(file);
+    });
+
+    dropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropzone.classList.add('border-[#B45309]', 'bg-[#FAF6EE]');
+    });
+
+    dropzone.addEventListener('dragleave', () => {
+      dropzone.classList.remove('border-[#B45309]', 'bg-[#FAF6EE]');
+    });
+
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('border-[#B45309]', 'bg-[#FAF6EE]');
+      const file = e.dataTransfer?.files?.[0];
+      if (file) handleFile(file);
+    });
+
+    document.querySelectorAll('.lab-mode-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.lab-mode-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentMode = (btn.getAttribute('data-mode') as LabMode) || 'cyberpunk';
+        renderActiveMode();
+      });
+    });
+
+    compareSlider?.addEventListener('input', () => {
+      const sliderVal = Number(compareSlider.value);
+      const originalWidth = `${100 - sliderVal}%`;
+      if (originalOverlay) originalOverlay.style.width = originalWidth;
+      if (dividerLine) dividerLine.style.left = originalWidth;
+    });
+
+    window.addEventListener('resize', syncOverlayDimensions);
+
+    downloadBtn?.addEventListener('click', () => {
+      if (!outputCanvas || currentMode === '360') return;
+
+      const exportCanvas = document.createElement('canvas');
+      exportCanvas.width = outputCanvas.width;
+      exportCanvas.height = outputCanvas.height;
+      const ctx = exportCanvas.getContext('2d');
+      if (!ctx) return;
+
+      ctx.drawImage(outputCanvas, 0, 0);
+
+      if (watermarkCheck?.checked) {
+        const fontSize = Math.max(14, Math.round(exportCanvas.width * 0.018));
+        ctx.font = `bold ${fontSize}px monospace`;
+        const text = 'studio.veyxara.com';
+        const metrics = ctx.measureText(text);
+        const padX = Math.round(fontSize * 0.8);
+        const padY = Math.round(fontSize * 0.5);
+        const boxW = metrics.width + padX * 2;
+        const boxH = fontSize + padY * 2;
+        const x = exportCanvas.width - boxW - Math.round(fontSize * 0.8);
+        const y = exportCanvas.height - boxH - Math.round(fontSize * 0.8);
+
+        ctx.fillStyle = 'rgba(7, 20, 38, 0.72)';
+        ctx.fillRect(x, y, boxW, boxH);
+        ctx.fillStyle = '#FF9900';
+        ctx.fillText(text, x + padX, y + fontSize + Math.round(padY * 0.4));
+      }
+
+      exportCanvas.toBlob(
+        (blob) => {
+          if (!blob) return;
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `${currentFileName}-${currentMode}-veyxara.jpg`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        },
+        'image/jpeg',
+        0.95
+      );
+    });
+  };
+
+  document.addEventListener('DOMContentLoaded', setupStudioLab);
+  document.addEventListener('astro:page-load', setupStudioLab);
+</script>
+
+<style>
+  .lab-mode-btn {
+    background-color: #FFFDF9;
+    border-color: rgba(180, 83, 9, 0.3);
+    color: #1C1917;
+  }
+  .lab-mode-btn:hover {
+    border-color: rgba(180, 83, 9, 0.75);
+    background-color: #FAF6EE;
+  }
+  .lab-mode-btn.active {
+    background-color: #EED9B5;
+    border-color: #B45309;
+    box-shadow: 0 4px 12px -2px rgba(180, 83, 9, 0.2);
+  }
+</style>
