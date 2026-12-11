@@ -2,6 +2,9 @@ import type { APIRoute } from 'astro';
 
 export const prerender = false;
 
+const escapeMarkdown = (value: string): string =>
+  value.replace(/([_*`\[])/g, '\\$1');
+
 export const POST: APIRoute = async ({ request }) => {
   try {
     const { title, action = 'Notificación', url = '' } = await request.json();
@@ -23,12 +26,16 @@ export const POST: APIRoute = async ({ request }) => {
       );
     }
 
+    const safeAction = escapeMarkdown(String(action));
+    const safeTitle = escapeMarkdown(String(title));
+    const safeUrl = escapeMarkdown(String(url));
+
     const text =
       `🔔 *VEYXARA STUDIO*\n\n` +
-      `📌 *Acción:* ${action}\n` +
-      `🖼️ *Imagen:* ${title}\n` +
-      (url ? `🔗 *Enlace:* ${url}\n` : '') +
-      `⏰ *Fecha:* ${new Date().toLocaleString('es-CO')}`;
+      `📌 *Acción:* ${safeAction}\n` +
+      `🖼️ *Imagen:* ${safeTitle}\n` +
+      (safeUrl ? `🔗 *Enlace:* ${safeUrl}\n` : '') +
+      `⏰ *Fecha:* ${new Date().toLocaleString('es-CO', { timeZone: 'America/Bogota' })}`;
 
     const tgRes = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
       method: 'POST',
@@ -40,9 +47,18 @@ export const POST: APIRoute = async ({ request }) => {
       }),
     });
 
+    if (!tgRes.ok) {
+      const tgError = await tgRes.text();
+      console.error('[Telegram API Error]', tgError);
+      return new Response(
+        JSON.stringify({ ok: false, error: tgError }),
+        { status: 502, headers: { 'Content-Type': 'application/json' } }
+      );
+    }
+
     return new Response(
-      JSON.stringify({ ok: tgRes.ok }),
-      { status: tgRes.ok ? 200 : 502, headers: { 'Content-Type': 'application/json' } }
+      JSON.stringify({ ok: true }),
+      { status: 200, headers: { 'Content-Type': 'application/json' } }
     );
   } catch (err) {
     return new Response(
