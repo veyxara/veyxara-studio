@@ -117,7 +117,8 @@ export const wallpapers: Wallpaper[] = [
     id: 'coloso-ancestral',
     title: 'Coloso ancestral en el desierto desolado',
     category: 'Desktop', 
-    resolution: '3840x2160 (4K)',
+    resolution: '3840x2160 (4K)',cd /
+    
     aspectRatio: '16:9',
     image: '/wallpapers/coloso-ancestral.webp',    
     downloadUrl: '/wallpapers/coloso-ancestral.webp'
@@ -159,13 +160,13 @@ export const wallpapers: Wallpaper[] = [
     downloadUrl: '/wallpapers/fondo-futurista.webp'
   },
  {
-    id: 'veyx-anubis-desktop',
+    id: 'custodio',
     title: 'VEYX - Custodio del Núcleo Ancestral',
     category: 'Desktop', 
     resolution: '3840x2160 (4K)',
     aspectRatio: '16:9',
-    image: '/wallpapers/anubis-desktop-wallpaper.webp',    
-    downloadUrl: '/wallpapers/anubis-desktop-wallpaper.webp'
+    image: '/wallpapers/custodio.webp',    
+    downloadUrl: '/wallpapers/custodio.webp'
   },
    {
     id: 'dragon-de-hielo',

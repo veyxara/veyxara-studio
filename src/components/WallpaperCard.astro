@@ -6,8 +6,10 @@ export interface Wallpaper {
   description?: string;
   category: string;
   resolution: string;
+  showResolution?: boolean;
   aspectRatio: string;
   image: string;
+  thumbnail?: string;
   downloadUrl?: string;
   pinterestUrl?: string;
 }
@@ -37,6 +39,7 @@ const is360 =
   normalizedCategory === '360' ||
   normalizedCategory === 'panoramica 360';
 
+const cardDisplayImage = wallpaper.thumbnail || wallpaper.image;
 const downloadSource = wallpaper.downloadUrl || wallpaper.image;
 
 const isGif =
@@ -98,7 +101,7 @@ const cardColors = {
     data-modal-target={uniqueModalId}
   >
     <img
-      src={wallpaper.image}
+      src={cardDisplayImage}
       alt={seoImageAlt}
       loading="lazy"
       decoding="async"
@@ -133,16 +136,18 @@ const cardColors = {
       </span>
     )}
 
-    <span
-      class:list={[
-        'absolute top-3 right-3 border text-[10px] font-mono font-bold px-2 py-1 rounded-md shadow-xs z-10 whitespace-nowrap',
-        cardColors.pageBg,
-        cardColors.borderMedium,
-        cardColors.accentDeep,
-      ]}
-    >
-      {wallpaper.resolution}
-    </span>
+    {wallpaper.showResolution && wallpaper.resolution && (
+      <span
+        class:list={[
+          'absolute top-3 right-3 border text-[10px] font-mono font-bold px-2 py-1 rounded-md shadow-xs z-10 whitespace-nowrap',
+          cardColors.pageBg,
+          cardColors.borderMedium,
+          cardColors.accentDeep,
+        ]}
+      >
+        {wallpaper.resolution}
+      </span>
+    )}
 
     <div
       class="absolute inset-0 bg-[#1C1917]/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-2"
@@ -376,7 +381,6 @@ const cardColors = {
             data-zoom-stage
           >
             <img
-              src={wallpaper.image}
               data-src={wallpaper.image}
               alt={seoImageAlt}
               loading="lazy"
@@ -580,7 +584,6 @@ const cardColors = {
     }
   };
 
-  // Controlador de Zoom, Paneo y Pantalla Completa para imágenes estándar
   const initZoomStage = (stage: HTMLElement) => {
     if (stage.hasAttribute('data-zoom-ready')) return;
     stage.setAttribute('data-zoom-ready', 'true');
