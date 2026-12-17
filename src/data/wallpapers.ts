@@ -348,13 +348,13 @@ export const wallpapers: Wallpaper[] = [
     downloadUrl: '/wallpapers/einstein.webp'
   },
    {
-    id: 'charles-chaplin',
-    title: 'Charles Chaplin',
+    id: 'robot-colosal',
+    title: 'Asi es que se construye un gigante colosal',
     category: 'Mobile', 
     resolution: '1080x1920 (FHD+)',
     aspectRatio: '9:16',
-    image: '/wallpapers/charles-chaplin.webp',    
-    downloadUrl: '/wallpapers/charles-chaplin.webp'
+    image: '/wallpapers/robot-colosal.webp',    
+    downloadUrl: '/wallpapers/robot-colosal.webp'
   },
   {
     id: 'moto-veyx',
