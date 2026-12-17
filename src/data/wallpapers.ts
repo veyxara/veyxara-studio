@@ -117,8 +117,7 @@ export const wallpapers: Wallpaper[] = [
     id: 'coloso-ancestral',
     title: 'Coloso ancestral en el desierto desolado',
     category: 'Desktop', 
-    resolution: '3840x2160 (4K)',cd /
-    
+    resolution: '3840x2160 (4K)',    
     aspectRatio: '16:9',
     image: '/wallpapers/coloso-ancestral.webp',    
     downloadUrl: '/wallpapers/coloso-ancestral.webp'
@@ -275,6 +274,15 @@ export const wallpapers: Wallpaper[] = [
     aspectRatio: '16:9',
     image: '/wallpapers/anubis-frente-al-nilo.webp',    
     downloadUrl: '/wallpapers/anubis-frente-al-nilo.webp'
+  },
+    {
+    id: 'invasion',
+    title: 'Invasión extraterrestre amenaza la existencia de la humanidad',
+    category: 'Desktop', 
+    resolution: '3840x2160 (4K)',
+    aspectRatio: '16:9',
+    image: '/wallpapers/invasion.webp',    
+    downloadUrl: '/wallpapers/invasion.webp'
   },
    {
     id: 'minotauro-enfrentamiento-epico',
