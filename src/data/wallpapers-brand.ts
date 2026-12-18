@@ -28,12 +28,12 @@ export const wallpapers: Wallpaper[] = [
     downloadUrl: '',
   },
     {
-    id: 'logo-3d',
-    title: 'logo-3d Ci-fi',
+    id: 'veyxara-core',
+    title: 'La tecnología es conocimiento, y el conocimiento es mejor cuando se comparte.',
     category: 'Official Asset',
     resolution: '3840x2160 (4K)',
     aspectRatio: '16:9',
-    image: '/wallpapers/logo-3d.webp',
+    image: '/wallpapers/veyxara-core.webp',
     downloadUrl: '',
   },
     {
@@ -83,4 +83,4 @@ export const wallpapers: Wallpaper[] = [
     downloadUrl: '',
   },
 
-];
+];cd /
