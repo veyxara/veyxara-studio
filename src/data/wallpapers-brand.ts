@@ -18,7 +18,7 @@ export const wallpapers: Wallpaper[] = [
     image: '/wallpapers/emblema-veyxara.webp',
     downloadUrl: '',
   },
-     {
+    {
     id: 'logo-nucleo-portal',
     title: 'Logo Portal Cubo Ci-fi',
     category: 'Official Asset',
@@ -29,7 +29,7 @@ export const wallpapers: Wallpaper[] = [
   },
     {
     id: 'veyxara-core',
-    title: 'La tecnología es conocimiento, y el conocimiento es mejor cuando se comparte.',
+    title: 'La tecnología es conocimiento y el conocimiento es mejor cuando se comparte',
     category: 'Official Asset',
     resolution: '3840x2160 (4K)',
     aspectRatio: '16:9',
@@ -82,5 +82,4 @@ export const wallpapers: Wallpaper[] = [
     image: '/wallpapers/publicidad.webp',
     downloadUrl: '',
   },
-
-];cd /
+  ];
